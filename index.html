@@ -76,7 +76,7 @@
                         <div class="mt-6 flex justify-center items-center space-x-6">
                             <a href="https://www.mins.ee.ethz.ch/teaching/signal/" target="_blank" rel="noopener noreferrer" class="text-blue-300 hover:text-white text-lg font-medium transition-colors">Course Website</a>
                             <span class="text-gray-400">|</span>
-                            <a href="https://polybox.ethz.ch/index.php/s/n5NxZHeE4tboZBM" class="text-blue-300 hover:text-white text-lg font-medium transition-colors">Polybox</a>
+                            <a href="https://polybox.ethz.ch/index.php/s/n5NxZHeE4tboZBM" target="_blank" rel="noopener noreferrer" class="text-blue-300 hover:text-white text-lg font-medium transition-colors">Polybox</a>
                         </div>
                     </div>
                 </div>
@@ -100,7 +100,7 @@
                         <h1 class="text-5xl font-extrabold text-white">Meine Notizen und Zusammenfassungen</h1>
                         <p class="mt-4 text-xl text-gray-200">Fehler melden bei antbauer@ethz.ch</p>
                         <p class="mt-4 text-xl text-gray-200">Direkt von der Polybox</p>
-                        <a href="https://polybox.ethz.ch/index.php/s/xJw27mC4PD4kyP5" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:text-blue-800 hover:underline transition-colors">
+                        <a href="https://polybox.ethz.ch/index.php/s/xJw27mC4PD4kyP5" target="_blank" rel="noopener noreferrer" class="text-lg text-blue-300 hover:text-white hover:underline transition-colors">
                             Link
                         </a>
                     </div>
@@ -111,7 +111,7 @@
 
     <div id="app" class="container mx-auto p-4 sm:p-6 lg:p-8 flex-grow">
         
-        <div id="home" class="page active">
+        <div id="page-home" class="page active">
             <main class="pt-12">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <div class="relative p-6 rounded-lg shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden bg-cover-overlay rounded-overlay mm-bg">
@@ -148,7 +148,7 @@
             </main>
         </div>
 
-        <div id="sst1" class="page">
+        <div id="page-sst1" class="page">
             <main class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
                 <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Übersicht der Wochen</h2>
                 <div class="overflow-x-auto">
@@ -173,10 +173,10 @@
                         <a href="./SST1_26/Vorlesungsunterlagen/SST1_formeln.pdf" download="SST1_Formeln.pdf" class="inline-block bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors duration-300 shadow-md hover:shadow-lg">
                           Formelsammlung
                         </a>
-                        <a href="./SST1_26/Vorlesungsunterlagen/SST1_Vorlesung.pdf" download="SST1_Vorlesung.pdf" target="_blank" rel="noopener noreferrer" class="inline-block bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-gray-700 transition-colors duration-300 shadow-md hover:shadow-lg">
+                        <a href="./SST1_26/Vorlesungsunterlagen/SST1_Vorlesung.pdf" download="SST1_Vorlesung.pdf" class="inline-block bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-gray-700 transition-colors duration-300 shadow-md hover:shadow-lg">
                             Skript
                         </a>
-                        <a href="./SST1_26/Vorlesungsunterlagen/SST1_Uebung.pdf" download="SST1_Uebung.pdf" target="_blank" rel="noopener noreferrer" class="inline-block bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-gray-700 transition-colors duration-300 shadow-md hover:shadow-lg" >
+                        <a href="./SST1_26/Vorlesungsunterlagen/SST1_Uebung.pdf" download="SST1_Uebung.pdf" class="inline-block bg-gray-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-gray-700 transition-colors duration-300 shadow-md hover:shadow-lg">
                             Übungen
                         </a>
                     </div>
@@ -200,7 +200,7 @@
             </main>
         </div>
 
-        <div id="notes" class="page">
+        <div id="page-notes" class="page">
             <main class="bg-white p-6 sm:p-8 rounded-xl shadow-lg">
                 <div class="space-y-8">
                     <div>
@@ -271,17 +271,17 @@
             });
 
             if (hash === '#sst1') {
-                const page = document.getElementById('sst1');
+                const page = document.getElementById('page-sst1');
                 const header = document.getElementById('subject-header');
                 if (page) page.classList.add('active');
                 if (header) header.style.display = 'block';
             } else if (hash === '#notes') {
-                const page = document.getElementById('notes');
+                const page = document.getElementById('page-notes');
                 const header = document.getElementById('notes-header');
                 if (page) page.classList.add('active');
                 if (header) header.style.display = 'block';
             } else {
-                const page = document.getElementById('home');
+                const page = document.getElementById('page-home');
                 const header = document.getElementById('main-header');
                 if (page) page.classList.add('active');
                 if (header) header.style.display = 'block';
@@ -292,7 +292,9 @@
 
         window.addEventListener('hashchange', route);
 
-        document.addEventListener('DOMContentLoaded', () => {
+        // Script sits at the end of <body>, so the elements above already exist:
+        // run right away instead of waiting for DOMContentLoaded (avoids a flash of the home page).
+        (() => {
             const tableBody = document.getElementById('table-body');
             if(tableBody) {
                 const weeksData = [
@@ -358,7 +360,7 @@
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${data.skript}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${data.solutions}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${data.aufgaben}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${data.thema}</td>
+                            <td class="px-6 py-4 text-sm text-gray-500 min-w-[16rem]">${data.thema}</td>
                         </tr>
                     `;
                 });
@@ -366,7 +368,7 @@
             }
             
             route();
-        });
+        })();
     </script>
 
     <footer class="text-center py-8 text-gray-500 text-sm">
